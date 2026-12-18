@@ -1,0 +1,156 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Video shortcut tests</title>
+<pre id="results">Running</pre>
+<input>
+<video width="200" height="170"></video>
+<video width="400" height="240" style="position:fixed;left:0;top:200px"></video>
+<script src="preferences.js"></script>
+<script src="feedback.js"></script>
+<script src="playback.js"></script>
+<script src="content.js"></script>
+<script>
+const [small, player] = document.querySelectorAll('video');
+const press = (key, options = {}, target = document.body) =>
+  !target.dispatchEvent(new KeyboardEvent('keydown', {key, bubbles:true, cancelable:true, ...options}));
+const errors = [];
+function check(ok, name) { if (!ok) errors.push(name); }
+check(!document.querySelector('[popover]'), 'silent startup');
+player.tabIndex = 0;
+player.style.outline = '2px solid blue';
+player.focus();
+press(']', {}, player);
+check(getComputedStyle(player).outlineStyle === 'none', 'player shortcut outline');
+press('Tab', {}, player);
+check(getComputedStyle(player).outlineStyle === 'solid', 'restore keyboard focus');
+player.blur();
+player.playbackRate = 1;
+check(!press('s', {ctrlKey:true}), 'modified key');
+check(!press('k', {}, document.querySelector('input')), 'text input');
+press(']');
+check(player.playbackRate === 1.25 && small.playbackRate === 1, 'largest visible player');
+press('\\');
+check(player.playbackRate === 1, 'reset speed');
+press('m');
+press('m', {repeat:true});
+check(player.muted, 'held toggle');
+Object.defineProperties(player, {
+  currentTime: {value:3, writable:true},
+  duration: {value:100, writable:true},
+  seekable: {value:{length:1,start:()=>40,end:()=>80}}
+});
+press('j');
+check(player.currentTime === 0, 'clamp rewind');
+press('9');
+check(player.currentTime === 90, 'percentage');
+player.duration = Infinity;
+press('5');
+check(player.currentTime === 60, 'live percentage');
+player.playbackRate = 1.5;
+press('c');
+check(player.playbackRate === 1.25, 'live catch-up');
+player.currentTime = 79;
+player.dispatchEvent(new Event('timeupdate'));
+check(player.playbackRate === 1.5, 'live rate restored');
+player.playbackRate = 1;
+press('End');
+check(player.currentTime === 80, 'live edge');
+player.seekable.length = 0;
+press('a');
+check(player.currentTime === 80, 'no DVR');
+player.remove();
+small.remove();
+check(!press('s'), 'no player');
+// A YouTube live timeline can extend an hour past the actual live point.
+const surface = document.createElement('div');
+surface.className = 'html5-video-player';
+const badge = document.createElement('button');
+badge.className = 'ytp-live-badge';
+badge.disabled = true;
+surface.append(badge,player);
+document.body.append(surface);
+Object.defineProperty(player,'buffered',{value:{length:1,start:()=>30,end:()=>100}});
+player.duration = 3660;
+player.currentTime = 60;
+for (const key of ['d','l','End']) {
+  press(key);
+  check(player.currentTime === 60, 'never seek past YouTube live');
+}
+press('j');
+check(player.currentTime === 50,'YouTube rewind');
+press('d');
+check(player.currentTime === 55,'YouTube forward with delayed live badge');
+badge.disabled = false;
+press('l');
+check(player.currentTime >= 60 && player.currentTime < 61,'cap to observed live position');
+let nativeClicks = 0;
+badge.onclick = () => nativeClicks++;
+press('End');
+check(nativeClicks === 1, 'YouTube native return to live');
+surface.remove();
+</script>
+<script>
+document.body.append(player);
+player.style.top = '40px';
+press(']');
+function centered() {
+  const box = document.querySelector(':popover-open')?.getBoundingClientRect();
+  const r = player.getBoundingClientRect();
+  return box && Math.abs(box.left + box.width/2 - r.left - r.width/2) < 1 &&
+    Math.abs(box.top + box.height/2 - r.top - r.height/2) < 1;
+}
+const result = document.querySelector('#results');
+result.textContent = 'Checking alignment';
+requestAnimationFrame(() => {
+  check(centered(), 'initial center');
+  const overlay = () => document.querySelector(':popover-open')?.shadowRoot;
+  check(overlay()?.querySelector('small')?.textContent === 'Playback speed', 'speed card');
+  let rejectPlay;
+  player.play = () => new Promise((resolve, reject) => { rejectPlay = reject; });
+  press('k');
+  Object.defineProperty(player, 'paused', {value:false, writable:true});
+  player.pause = () => { player.paused = true; };
+  press('s');
+  rejectPlay(new DOMException('Interrupted by pause','AbortError'));
+  queueMicrotask(() => {
+    check(overlay()?.querySelector('strong')?.textContent === 'Paused', 'interrupted play preserves pause');
+    check(player.paused, 'pause succeeded');
+    press('m');
+  });
+  queueMicrotask(() => queueMicrotask(() => {
+    check(overlay()?.querySelector('strong')?.textContent === 'Unmuted', 'mute card');
+    check(overlay()?.querySelector('small')?.textContent.includes('Volume'), 'volume detail');
+  }));
+  player.style.cssText = 'position:fixed;left:50px;top:85px;width:260px;height:180px';
+  requestAnimationFrame(() => {
+    check(centered(), 'center after resize');
+    player.parentElement.classList.add('html5-video-player', 'ytp-live');
+    player.duration = 100;
+    player.seekable.length = 1;
+    player.currentTime = 80;
+    press('a');
+    queueMicrotask(() => {
+      const card = document.querySelector(':popover-open')?.shadowRoot;
+      check(card?.querySelector('strong')?.textContent === 'Rewind 5s', 'seek card');
+      check(card?.querySelector('small')?.textContent === '0:05 behind live', 'live offset');
+      check(centered(), 'centered seek card');
+      check(document.querySelectorAll('[popover]').length === 1, 'single card');
+      result.textContent = 'Checking idle player';
+      setTimeout(() => {
+        check(!document.querySelector('[popover]'), 'card cleanup');
+        // Replace the player without pressing any keys, as on a playlist transition.
+        const replacement = player.cloneNode();
+        player.replaceWith(replacement);
+        const observer = new MutationObserver(records => {
+          if (records.some(record => record.addedNodes.length)) errors.push('unexpected idle UI');
+        });
+        observer.observe(document.documentElement, {childList:true, subtree:true});
+        setTimeout(() => {
+          observer.disconnect();
+          result.textContent = errors.length ? errors.join(', ') : 'PASS';
+        }, 2300);
+      }, 1250);
+    });
+  });
+});
+</script>

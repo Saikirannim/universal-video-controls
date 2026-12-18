@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#757477"/><stop offset=".13" stop-color="#464548"/>
+      <stop offset=".72" stop-color="#242327"/><stop offset=".96" stop-color="#121114"/>
+      <stop offset="1" stop-color="#67301b"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2=".42" y2="1">
+      <stop stop-color="#424246"/><stop offset=".42" stop-color="#323236"/><stop offset="1" stop-color="#242427"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#909094"/><stop offset=".23" stop-color="#56565a"/><stop offset="1" stop-color="#3c3a3c"/>
+    </linearGradient>
+    <linearGradient id="orange" x2=".5" y2="1">
+      <stop stop-color="#ffa242"/><stop offset=".55" stop-color="#ff7914"/><stop offset="1" stop-color="#ff5900"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ff7600" stop-opacity=".85"/><stop offset="1" stop-color="#ff4a00" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="2.4"/></filter>
+    <style>
+      @media(max-width:32px){.detail{display:none}#play{transform:translate(64px,56px) scale(1.15) translate(-64px,-56px)}}
+    </style>
+  </defs>
+  <path fill="#ff7314" d="M5 97H123V105Q123 119 107 119H21Q5 119 5 105Z"/>
+  <path fill="url(#shell)" stroke="#454346" stroke-width=".8" d="M13 25Q16 6 34 6H94Q112 6 115 25L124 99Q126 116 108 116H20Q2 116 4 99Z"/>
+  <g class="detail">
+    <path fill="#fff" opacity=".085" d="M14 25L20 33 20 91 6 108Q4 105 5 98Z"/>
+    <path opacity=".3" d="M114 25L108 35 108 91 122 108Q124 105 123 98Z"/>
+    <ellipse fill="url(#glow)" cx="64" cy="116" rx="57" ry="6"/>
+    <path d="M12 114Q16 118 24 118H104Q112 118 116 114" fill="none" stroke="#ff7000" stroke-width="3" opacity=".7" filter="url(#blur)"/>
+    <path d="M12 115Q16 118 24 118H104Q112 118 116 115" fill="none" stroke="#ffad3e" stroke-width="1.6"/>
+  </g>
+  <path fill="url(#face)" stroke="url(#edge)" stroke-width="1.4" d="M20 26Q21 10 37 10H91Q107 10 108 26L111 81Q112 98 95 98H33Q16 98 17 81Z"/>
+  <path id="play" fill="url(#orange)" stroke="#ff9440" stroke-width=".8" d="M43 29Q43 21 51 25L93 50Q100 54 93 59L51 84Q43 88 43 80Z"/>
+</svg>

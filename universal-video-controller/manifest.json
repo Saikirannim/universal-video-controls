@@ -1,25 +1,47 @@
 {
   "manifest_version": 3,
-  "name": "Universal Video Controls",
-  "version": "3.0.12",
-  "description": "Adds YouTube-like keyboard shortcuts to any HTML5 video player on the web.",
-  "permissions": [],
+  "name": "Universal Video Controls – Keyboard Shortcuts",
+  "version": "19.0",
+  "description": "Customize video shortcuts, loop sections, save bookmarks, change playback speed and catch up on supported live streams.",
+  "permissions": ["storage"],
+  "options_page": "settings.html",
   "host_permissions": [
     "<all_urls>"
   ],
   "icons": {
-    "16": "icons/icon16.svg",
-    "48": "icons/icon48.svg",
-    "128": "icons/icon128.svg"
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Universal Video Controls"
   },
   "content_scripts": [
     {
+      "matches": ["https://*.netflix.com/*"],
+      "js": ["preferences.js", "feedback.js", "netflix.js"],
+      "run_at": "document_start"
+    },
+    {
+      "exclude_matches": ["*://*.netflix.com/*"],
       "matches": [
         "<all_urls>"
       ],
       "js": [
+        "preferences.js",
+        "feedback.js",
+        "playback.js",
         "content.js"
       ],
+      "run_at": "document_start",
       "all_frames": true
     }
   ]

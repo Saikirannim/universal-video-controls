@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--orange:#ff9968;--line:#36363a}
+body{width:370px;margin:0;padding:17px 18px 13px;color:#f7f5ef;background:radial-gradient(ellipse at 0 0,#382822,transparent 42%),#151517;font:500 13px/1.35 system-ui}
+header,footer,#site,li,.keys,label,nav,form{display:flex;align-items:center;gap:8px}
+[hidden]{display:none!important}
+header{gap:11px;margin-bottom:10px}
+h1{margin:0;font-size:18px;letter-spacing:-.5px}
+small,p{color:#b9b6b3;font-size:12px}
+button,input{color:inherit;font:600 12px system-ui;background:#28282b;border:1px solid #414145;padding:7px 10px;border-radius:9px}
+button,input[type=checkbox],summary{cursor:pointer}
+button:hover{border-color:var(--orange);color:var(--orange)}
+#options,#version,.keys,#customize{margin-left:auto}
+#site{border-block:1px solid var(--line);padding:7px 0;margin-bottom:9px}
+#hostname{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#enabled{appearance:none;width:31px;padding:3px;border-radius:20px;background:#48484c;border:0;margin:0}
+#enabled:before{content:'';display:block;background:#ccc;width:13px;height:13px;border-radius:50%}
+#enabled:checked{background:var(--orange)}
+#enabled:checked:before{background:#281812;transform:translateX(12px)}
+#customize{padding:3px 0;border:0;color:var(--orange);background:none}
+nav{background:#08080a80;gap:3px;padding:4px;border-radius:12px}
+nav button{flex:1;background:none;color:#b9b6b3;border:0}
+nav .selected,form button{background:var(--orange);color:#24170f}
+h2{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:var(--orange);margin:8px 0 4px}
+ul{list-style:none;padding:0 12px;margin:0;border:1px solid var(--line);border-radius:13px;background:#212124}
+li{min-height:29px}
+li+li{border-top:1px solid var(--line)}
+.keys{gap:5px;justify-content:flex-end;flex-wrap:wrap}
+kbd{display:grid;place-items:center;background:#333336;min-width:23px;height:21px;padding:0 5px;font:600 12px system-ui;border:1px solid #4a4a4f;border-bottom-width:2px;border-radius:6px}
+footer{margin-top:13px;justify-content:space-between}
+footer a:first-child{color:var(--orange)}
+footer a:hover{text-decoration:underline}
+footer #version{margin-left:0}
+a{color:#c8c6c3;font-size:12px;text-decoration:none}
+details{margin-top:6px}
+summary{padding:6px}
+#note{flex:1;min-width:0}
+#marks:empty{display:none}
+#marks li{padding:6px 0}
+#marks button:first-child{flex:1;text-align:left;overflow-wrap:anywhere}
+#marks{max-height:250px;overflow:auto}
+#tools p{line-height:1.55}

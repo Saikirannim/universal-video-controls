@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Controls · Settings</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<header><div class="bar"><img width="36" src="icons/icon48.png" alt=""><strong>Universal Video Controls</strong><span id="version"></span></div></header>
+<main>
+<div class="scope"><div><h1>Playback settings</h1><p>Saved locally in this browser.</p></div>
+<select id="profile" aria-label="Settings profile"><option value="">All websites</option></select>
+<button id="add">+ Add site</button></div>
+<dialog id="dialog"><form id="newSite"><h2>Add a website</h2>
+<label>Website address <input id="address" required placeholder="www.youtube.com"></label>
+<p>Use the exact hostname shown in the address bar.</p>
+<button type="button" id="cancel">Cancel</button> <button class="primary">Open settings</button>
+</form></dialog>
+<form id="settings">
+<div class="columns">
+<div>
+<section>
+<label class="row"><strong id="enabledLabel">Enable shortcuts</strong><input id="enabled" type="checkbox" role="switch"></label>
+<p id="hint"></p>
+</section>
+<section><h2>Seek intervals</h2>
+<div class="pair">
+<label>First jump (seconds)<input id="short" type="number" min="1" max="600" required></label>
+<label>Second jump (seconds)<input id="long" type="number" min="1" max="600" required></label>
+</div>
+<p>Choose 1–600 seconds. Netflix uses its own 10-second jumps for both pairs.</p></section>
+<section><h2>Playback tools</h2>
+<label class="row"><strong>Smart rewind</strong><input id="smart" type="checkbox" role="switch"></label>
+<p>Replay five seconds after a pause of 30 seconds or more.</p>
+<label class="row"><strong>Resume playback</strong><input id="resume" type="checkbox" role="switch"></label>
+<p>Save and restore positions locally for recorded videos on secure pages.</p>
+<div class="pair">
+<label>Sleep timer (minutes)<input id="sleep" type="number" min="1" max="240" required></label>
+<label>Frame step (fps)<input id="fps" type="number" min="1" max="240" required></label>
+</div>
+</section>
+<section><h2>Keyboard shortcuts</h2>
+<p>Select a key, then press a new one. Backspace clears a binding. Escape cancels. Browser modifier keys stay free.</p>
+<div id="bindings"></div>
+<details><summary>Percentage jumps</summary><div id="digits"></div></details>
+<p>Netflix supports basic playback, volume, mute and fullscreen. Advanced tools are unavailable there. Disabling a shortcut leaves the website’s own keys available.</p>
+</section>
+</div>
+<aside>
+<section><h2>On-screen feedback</h2>
+<div id="stage"><div id="sample"></div><span id="off">Feedback hidden</span></div>
+<div class="pair">
+<label>Style<select id="mode"><option value="detailed">Detailed</option><option value="minimal">Minimal</option><option value="hidden">Hidden</option></select></label>
+<label>Position<select id="position"><option value="top">Top</option><option value="center">Center</option><option value="bottom">Bottom</option></select></label>
+<label>Theme<select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+<label>Accent<input type="color" id="accent"></label>
+</div>
+<label class="range">Size <output for="size"></output><input id="size" type="range" min="70" max="140" step="5"></label>
+<label class="range">Opacity <output for="opacity"></output><input id="opacity" type="range" min="30" max="100" step="5"></label>
+<label class="range">Duration <output for="duration"></output><input id="duration" type="range" min="300" max="5000" step="100"></label>
+</section>
+<section><h2>Local video data</h2><p>Bookmarks, notes and resume points stay in this browser. Clearing them applies to all sites.</p>
+<button id="clearData" type="button">Clear saved video data</button>
+<p><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p></section>
+</aside>
+</div>
+<footer><div class="bar"><button type="button" id="reset">Restore defaults</button><span role="status" id="status"></span>
+<button id="save" class="primary">Save changes</button></div></footer>
+</form>
+</main>
+<script src="preferences.js"></script><script src="feedback.js"></script><script src="settings.js"></script>
+</body></html>

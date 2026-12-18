@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Universal Video Controls</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><img width="40" src="icons/icon48.png" alt=""><div><h1>Video Controls</h1><small id="status">Keyboard shortcuts</small></div>
+<button id="options">Settings</button></header>
+<div id="site" hidden><label><input id="enabled" type="checkbox" role="switch"><span id="hostname"></span></label>
+<button id="customize">Customize site</button></div>
+<nav><button class="selected" data-panel="main">Playback</button><button data-panel="tools">Tools</button><button data-panel="library">Bookmarks</button></nav>
+<main id="main"></main>
+<div id="tools" hidden></div>
+<div id="library" hidden>
+<h2>Current video</h2>
+<form id="add"><input id="note" maxlength="120" aria-label="Bookmark note" placeholder="Optional note"><button>+ Save point</button></form>
+<p id="info" role="status"></p><ul id="marks"></ul>
+</div>
+<footer><a href="https://chromewebstore.google.com/detail/universal-video-controls/ejjlofmioefodnodednjdjebfihimfch/reviews" target="_blank" rel="noopener noreferrer">☆ Rate this extension</a><a href="https://buymeacoffee.com/mainuser" target="_blank" rel="noopener noreferrer">♡ Buy me a coffee</a><small id="version"></small></footer>
+<script src="preferences.js"></script><script src="popup.js"></script>
+</body></html>
